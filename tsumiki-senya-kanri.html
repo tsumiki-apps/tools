@@ -294,7 +294,7 @@
   /* スタッフ */
   .staff{border:1px solid var(--line); border-radius:14px; padding:13px; margin-bottom:10px; background:var(--surface);}
   .staff.off{opacity:.55;}
-  .staff .nm{font-weight:700; font-size:1rem;}
+  .staff .nm{font-weight:700; font-size:1rem; display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;}
   .staff .cd{font-size:.78rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; letter-spacing:.05em; margin-top:1px;}
   .staff .acts{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px;}
   .addrow{display:flex; gap:8px; margin-bottom:14px;}
@@ -439,7 +439,7 @@
 
   /* スタッフの提出ぐあい */
   .staff .st{display:inline-flex; align-items:center; font-size:.72rem; font-weight:700;
-    padding:3px 9px; border-radius:999px; margin-left:8px; vertical-align:middle;}
+    padding:3px 9px; border-radius:999px;}
   .staff .st.none{background:var(--warn-wash); color:var(--warn);}
   .staff .st.part{background:var(--accent-wash); color:var(--accent-2);}
   .staff .st.done{background:var(--good-wash); color:var(--good);}
@@ -2219,7 +2219,7 @@ function renderStaff(){
   staffList.forEach(s2=>{
     const el=document.createElement('div'); el.className='staff'+(s2.active?'':' off');
     const st=submitState(s2);
-    const stTxt={none:'まだ出していません', part:s2.days+'日 出した（途中）', done:'✓ 出し終わり'}[st];
+    const stTxt={none:'まだ出していません', part:s2.days+'日 出した（途中）', done:s2.days>0?'✓ '+s2.days+'日 出した（出し終わり）':'✓ 出し終わり'}[st];
     const fx=(s2.fixed_days||0)
       ? '　／　シフト '+s2.fixed_days+'日'+(s2.fixed_min?'（'+fmtDur(s2.fixed_min)+'）':'')
       : '';
