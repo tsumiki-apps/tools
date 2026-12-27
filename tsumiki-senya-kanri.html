@@ -294,7 +294,7 @@
   /* スタッフ */
   .staff{border:1px solid var(--line); border-radius:14px; padding:13px; margin-bottom:10px; background:var(--surface);}
   .staff.off{opacity:.55;}
-  .staff .nm{font-weight:700; font-size:1rem; display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;}
+  .staff .nm{font-weight:700; font-size:1rem; display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; overflow-wrap:anywhere;}
   .staff .cd{font-size:.78rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; letter-spacing:.05em; margin-top:1px;}
   .staff .acts{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px;}
   .addrow{display:flex; gap:8px; margin-bottom:14px;}
@@ -2209,7 +2209,7 @@ function renderStaff(){
   const sentN=actAll.filter(s2=>s2.sent).length;
   cnt.textContent = (actAll.length && sentN<actAll.length)
       ? (actAll.length+'人中 '+sentN+'人にURLを渡しました')
-      : (cur? (staffList.filter(s=>s.done).length+' / '+actAll.length+'人が出し終わり') : '');
+      : (cur? (actAll.filter(s=>s.done).length+' / '+actAll.length+'人が出し終わり') : '');
   /* ⚠️ ここには「まだの◯人に送る文をコピー」の催促ボタンがあった。
      催促は毎月1回あるかどうかで、しかも文面はお店ごとに言い回しが違う。
      出し終わっていない人は下の一覧に赤く並ぶので、そこを見て声をかければ足りる。 */
