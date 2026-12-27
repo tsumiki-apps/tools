@@ -1230,12 +1230,16 @@ async function sentSet(id,on){
   catch(e){ s2.sent=before; renderStaff(); if(!authLost(e)) toast('印をつけられませんでした'); }
 }
 
+let autoMonth=null;   // 自動で開いた月。月をまたいだとき、ここを見たままなら新しい月へ進める
+function thisMonth(){ return shop.today.slice(0,7); }
 function enter(){
   document.getElementById('loginView').hidden=true;
   document.getElementById('appView').hidden=false;
   document.getElementById('who').textContent=shop.name+(shop.is_master?'　（マスターキー）':'');
   document.getElementById('switchShop').hidden=!shop.is_master;
-  month=shop.open_month;
+  /* 開いたときは今日の月（2026-12-27 お店からのご要望）。募集中の月（open_month）は締切をすぎると翌々月になるため、
+     ふだんの見返しに合わない。スタッフ用の画面は希望を出す場所なので、募集中の月のまま。 */
+  month=autoMonth=thisMonth();
   renderA2hs();
   fillConfig();
   loadMonth();
@@ -2569,12 +2573,15 @@ async function refresh(force){
          作り直さないと、古い設定欄のまま保存したときに、消えた時間帯が復活する（2026-09-26 反証役の指摘） */
       const was=slotSig(shop);
       shop=info; wdayNeed=indexWneed(shop.wday_needs);
+      /* 開いたまま月をまたいだら、今日の月へ進める。‹ › で別の月を見ているときは動かさない */
+      if(month===autoMonth) month=thisMonth(); else autoMonth=thisMonth();
       if(slotSig(shop)!==was){
         if(document.getElementById('view3').hidden) fillConfig();
         else toast('設定が別の画面で変わりました。保存する前に見直してください');
       }
     }
     await loadMonth();
+    if(cur && cur.month===thisMonth()) autoMonth=cur.month;   // 読めたときだけ。失敗したら次に戻ったときに進める
     lastFresh=Date.now();
   }catch(e){ /* 電波が無いときは黙って諦める（次に戻ったときに再挑戦） */ }
   finally{ refreshing=false; }
