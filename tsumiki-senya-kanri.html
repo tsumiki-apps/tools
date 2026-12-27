@@ -443,6 +443,7 @@
   .staff .st.none{background:var(--warn-wash); color:var(--warn);}
   .staff .st.part{background:var(--accent-wash); color:var(--accent-2);}
   .staff .st.done{background:var(--good-wash); color:var(--good);}
+  .vhd .vym{margin-left:10px; font-size:.86rem; color:var(--ink-mid);}
   .staffhd{display:flex; align-items:center; gap:10px; margin-bottom:13px; flex-wrap:wrap;}
   .staffhd .btn{margin:0; width:auto; flex:none; padding:0 15px; min-height:var(--tap); font-size:.85rem;}
   .staffhd .cnt{font-size:.84rem; font-weight:700; color:var(--ink-mid);}
@@ -786,7 +787,7 @@
 
   <!-- ===== スタッフ ===== -->
   <section class="card" id="view2" hidden>
-    <h2 class="vhd">スタッフ</h2>
+    <h2 class="vhd">スタッフ<span class="vym" id="staffYm"></span></h2>
     <p class="vsub">右上の ⚙ をもう一度押すと、一覧にもどります</p>
     <div class="addrow">
       <input id="newName" placeholder="スタッフのお名前" autocomplete="off">
@@ -2198,6 +2199,8 @@ function inviteText(s2){
     '・合言葉は '+s2.code+' です（リンクが開かないときに使ってください）';
 }
 function renderStaff(){
+  /* 下の「◯日 出した」が何月のことか。一覧で開いている月と同じ。 */
+  document.getElementById('staffYm').textContent=(cur&&cur.month)?(+cur.month.slice(5,7))+'月分':'';
   const hd=document.getElementById('staffHd'); hd.innerHTML='';
   const box=document.getElementById('staffBox');
   if(!staffList.length){ box.innerHTML='<div class="empty">まだ誰も登録されていません</div>'; return; }
